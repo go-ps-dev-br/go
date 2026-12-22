@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Natal na Mesa</title>
-<link rel="canonical" href="https://pay.kiwify.com.br/o5meMti?utm_source=go&utm_medium=redirect&utm_campaign=natal">
-<meta http-equiv="refresh" content="0; url=https://pay.kiwify.com.br/o5meMti?utm_source=go&utm_medium=redirect&utm_campaign=natal">
+<title>Natal na Mesa — checkout</title>
 </head>
 <body>
-<h1>Natal na Mesa</h1>
-<p>Se você não for redirecionado automaticamente, <a href="https://pay.kiwify.com.br/o5meMti?utm_source=go&utm_medium=redirect&utm_campaign=natal">clique aqui</a>.</p>
+<p>Redirecionando… <a id="ir" href="https://pay.kiwify.com.br/o5meMti">clique aqui</a> se não for automático.</p>
 <script>
-location.replace("https://pay.kiwify.com.br/o5meMti?utm_source=go&utm_medium=redirect&utm_campaign=natal");
+(function () {
+  var destino = "https://pay.kiwify.com.br/o5meMti";
+  var incoming = new URLSearchParams(window.location.search);
+  var padrao = new URLSearchParams("utm_source=go&utm_medium=redirect&utm_campaign=natal");
+  padrao.forEach(function (v, k) { if (!incoming.has(k)) incoming.set(k, v); });
+  var url = destino + "?" + incoming.toString();
+  document.getElementById("ir").href = url;
+  location.replace(url);
+})();
 </script>
 </body>
 </html>
